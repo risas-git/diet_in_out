@@ -435,7 +435,7 @@ body {
   border-top: 1px solid var(--md-outline-variant);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  padding: 6px 0 8px;
+  padding: 8px 0;
   z-index: 10;
 }
 
@@ -443,21 +443,18 @@ body {
   background: transparent;
   border: none;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 6px 4px;
+  justify-content: center;
+  padding: 4px;
   color: var(--md-on-surface-variant);
   cursor: pointer;
-  font-size: 0.75rem;
-  font-weight: 600;
 }
 
 .nav-item__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 4px 16px;
+  padding: 8px 20px;
   border-radius: var(--radius-pill);
 }
 

@@ -1,7 +1,6 @@
 import {
   loadState,
   saveState,
-  resetDemoState,
   computeBalances,
   formatMoney,
   formatCalories,
@@ -20,7 +19,6 @@ const modalTitle = document.getElementById('modal-title');
 const modalBody = document.getElementById('modal-body');
 const modalClose = document.getElementById('modal-close');
 const toastEl = document.getElementById('toast');
-const btnResetDemo = document.getElementById('btn-reset-demo');
 
 let toastTimer = null;
 
@@ -45,14 +43,6 @@ function closeModal() {
 modalClose.addEventListener('click', closeModal);
 modalBackdrop.addEventListener('click', (e) => {
   if (e.target === modalBackdrop) closeModal();
-});
-
-btnResetDemo.addEventListener('click', () => {
-  if (confirm('Reset all data back to the initial demo state?')) {
-    state = resetDemoState();
-    render();
-    showToast('Demo data reset');
-  }
 });
 
 navItems.forEach((btn) => {
