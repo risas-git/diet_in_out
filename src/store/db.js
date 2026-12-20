@@ -95,7 +95,7 @@ export function computeBalances(ledgerEntries) {
 }
 
 export function formatMoney(cents) {
-  return `$${(cents / 100).toFixed(2)}`;
+  return `€${(cents / 100).toFixed(2)}`;
 }
 
 export function formatCalories(kcal) {

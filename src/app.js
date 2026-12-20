@@ -5,7 +5,7 @@ import {
   formatMoney,
   formatCalories,
   uid,
-} from './store/db.js';
+} from './store/db.js?v=6';
 import { icon } from './ui/icons.js?v=3';
 
 let state = loadState();
@@ -128,7 +128,7 @@ function openCustomResistModal() {
         <input id="cr-name" type="text" placeholder="e.g. Vending machine snack" required />
       </div>
       <div class="form-group">
-        <label for="cr-price">Price ($)</label>
+        <label for="cr-price">Price (€)</label>
         <input id="cr-price" type="number" step="0.01" min="0" placeholder="3.50" required />
       </div>
       <div class="form-group">
@@ -164,7 +164,7 @@ function openAddTemptationModal() {
         <input id="t-name" type="text" placeholder="e.g. Glazed Donut" required />
       </div>
       <div class="form-group">
-        <label for="t-price">Price ($)</label>
+        <label for="t-price">Price (€)</label>
         <input id="t-price" type="number" step="0.01" min="0" placeholder="2.75" required />
       </div>
       <div class="form-group">
@@ -220,7 +220,7 @@ function openAddRewardModal() {
         <input id="r-cal" type="number" min="1" placeholder="500" />
       </div>
       <div class="form-group" id="r-price-group" style="display:none;">
-        <label for="r-price">Money Cost ($)</label>
+        <label for="r-price">Money Cost (€)</label>
         <input id="r-price" type="number" step="0.01" min="0.01" placeholder="20.00" />
       </div>
       <div class="form-actions">
@@ -285,7 +285,7 @@ function renderDashboard(balances) {
     </section>
 
     <section class="card all-time-card">
-      <div class="balance-hero__label" style="color: var(--md-on-surface-variant);">All-Time Totals (Never Decrease)</div>
+      <div class="balance-hero__label" style="color: var(--md-on-surface-variant);">So far, you've saved...</div>
       <div class="balance-grid">
         <div class="balance-metric">
           <div class="balance-metric__value">${formatMoney(balances.allTimeSavedCents)}</div>
@@ -388,7 +388,7 @@ function renderRewards(balances) {
     <div class="segmented" role="tablist">
       <button class="segmented__btn ${rewardFilter === 'all' ? 'active' : ''}" data-filter="all">All</button>
       <button class="segmented__btn ${rewardFilter === 'food' ? 'active' : ''}" data-filter="food">Food (kcal)</button>
-      <button class="segmented__btn ${rewardFilter === 'money' ? 'active' : ''}" data-filter="money">Items ($)</button>
+      <button class="segmented__btn ${rewardFilter === 'money' ? 'active' : ''}" data-filter="money">Items (€)</button>
     </div>
 
     <div class="item-list">
