@@ -7,6 +7,7 @@ import {
   formatCalories,
   uid,
 } from './store/db.js';
+import { icon } from './ui/icons.js';
 
 let state = loadState();
 let activeTab = 'dashboard';
@@ -363,7 +364,7 @@ function renderTemptations() {
             </div>
             <div class="list-row__actions">
               <button class="btn btn-primary btn-sm" data-log-id="${t.id}">Resist</button>
-              <button class="icon-btn" data-del-t="${t.id}" title="Delete" aria-label="Delete">🗑️</button>
+              <button class="icon-btn" data-del-t="${t.id}" title="Delete" aria-label="Delete">${icon('delete', 18)}</button>
             </div>
           </div>
         `
@@ -420,7 +421,7 @@ function renderRewards(balances) {
                     <div class="reward-card__top">
                       <div>
                         <span class="badge ${isFood ? 'badge--food' : 'badge--money'}">
-                          ${isFood ? '🍽️ Food' : '🛍️ Item'}
+                          ${isFood ? icon('food', 13) : icon('bag', 13)} ${isFood ? 'Food' : 'Item'}
                         </span>
                         <div class="list-row__title" style="margin-top:4px;">${escapeHtml(r.name)}</div>
                       </div>
@@ -429,7 +430,7 @@ function renderRewards(balances) {
                           data-redeem-id="${r.id}" ${canRedeem ? '' : 'disabled'}>
                           Redeem
                         </button>
-                        <button class="icon-btn" data-del-r="${r.id}" title="Delete" aria-label="Delete">🗑️</button>
+                        <button class="icon-btn" data-del-r="${r.id}" title="Delete" aria-label="Delete">${icon('delete', 18)}</button>
                       </div>
                     </div>
                     <div class="progress-track">
@@ -499,7 +500,7 @@ function renderHistory() {
                 return `
                   <div class="list-row">
                     <div class="list-row__info">
-                      <div class="list-row__title">${isResist ? '🛡️' : '🎁'} ${escapeHtml(entry.title)}</div>
+                      <div class="list-row__title list-row__title--with-icon">${isResist ? icon('shield', 16) : icon('gift', 16)} <span>${escapeHtml(entry.title)}</span></div>
                       <div class="list-row__sub">${dateStr} · ${deltaParts.join(' · ')}</div>
                     </div>
                     <button class="btn btn-danger-tonal btn-sm" data-undo-id="${entry.id}">Undo</button>

@@ -79,7 +79,14 @@ body {
 }
 
 .top-bar__logo {
-  font-size: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--md-primary);
+}
+
+.svg-icon {
+  display: block;
+  flex-shrink: 0;
 }
 
 .top-bar h1 {
@@ -342,11 +349,19 @@ body {
 }
 
 .badge {
-  display: inline-block;
-  padding: 2px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
   border-radius: var(--radius-pill);
   font-size: 0.72rem;
   font-weight: 600;
+}
+
+.list-row__title--with-icon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .badge--food {
@@ -439,8 +454,10 @@ body {
 }
 
 .nav-item__icon {
-  font-size: 1.2rem;
-  padding: 2px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 16px;
   border-radius: var(--radius-pill);
 }
 
