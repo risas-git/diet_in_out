@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1b6b52" />
+  <title>Resist &amp; Reward — Diet Tracker</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="top-bar__title">
+        <span class="top-bar__logo" aria-hidden="true">🌿</span>
+        <h1>Resist &amp; Reward</h1>
+      </div>
+      <button id="btn-reset-demo" class="icon-btn" title="Reset demo data" aria-label="Reset demo data">↺</button>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <!-- Views rendered dynamically by src/app.js -->
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button class="nav-item active" data-tab="dashboard">
+        <span class="nav-item__icon">🏠</span>
+        <span class="nav-item__label">Home</span>
+      </button>
+      <button class="nav-item" data-tab="temptations">
+        <span class="nav-item__icon">🛡️</span>
+        <span class="nav-item__label">Resist</span>
+      </button>
+      <button class="nav-item" data-tab="rewards">
+        <span class="nav-item__icon">🎁</span>
+        <span class="nav-item__label">Rewards</span>
+      </button>
+      <button class="nav-item" data-tab="history">
+        <span class="nav-item__icon">📜</span>
+        <span class="nav-item__label">History</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Modal</h2>
+        <button id="modal-close" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
