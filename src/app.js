@@ -7,7 +7,7 @@ import {
   formatCalories,
   uid,
 } from './store/db.js';
-import { icon } from './ui/icons.js';
+import { icon } from './ui/icons.js?v=3';
 
 let state = loadState();
 let activeTab = 'dashboard';
@@ -195,7 +195,7 @@ function openAddTemptationModal() {
     const priceCents = Math.round(parseFloat(document.getElementById('t-price').value || '0') * 100);
     const calories = parseInt(document.getElementById('t-cal').value || '0', 10);
     if (!name) return;
-    state.temptations.push({
+    state.temptations.unshift({
       id: uid('t'),
       name,
       priceCents,
@@ -364,7 +364,7 @@ function renderTemptations() {
             </div>
             <div class="list-row__actions">
               <button class="btn btn-primary btn-sm" data-log-id="${t.id}">Resist</button>
-              <button class="icon-btn" data-del-t="${t.id}" title="Delete" aria-label="Delete">${icon('delete', 18)}</button>
+              <button class="icon-btn" data-del-t="${t.id}" title="Remove" aria-label="Remove">${icon('close', 18)}</button>
             </div>
           </div>
         `
@@ -500,7 +500,7 @@ function renderHistory() {
                 return `
                   <div class="list-row">
                     <div class="list-row__info">
-                      <div class="list-row__title list-row__title--with-icon">${isResist ? icon('shield', 16) : icon('gift', 16)} <span>${escapeHtml(entry.title)}</span></div>
+                      <div class="list-row__title list-row__title--with-icon">${isResist ? icon('plus', 16) : icon('gift', 16)} <span>${escapeHtml(entry.title)}</span></div>
                       <div class="list-row__sub">${dateStr} · ${deltaParts.join(' · ')}</div>
                     </div>
                     <button class="btn btn-danger-tonal btn-sm" data-undo-id="${entry.id}">Undo</button>
